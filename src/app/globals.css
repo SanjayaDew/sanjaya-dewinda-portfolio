@@ -1,59 +1,60 @@
-
 @import "tailwindcss";
 
-/* ================================
-   1. DESIGN TOKENS
-================================ */
+/* ========================================
+   SANJAYA DEWINDA — DESIGN SYSTEM
+======================================== */
 
 :root {
-  --background: #111111;
-  --foreground: #f5f5f0;
+  --background: #0b0d0c;
+  --foreground: #f2f1ea;
 
-  --surface: #1b1b1b;
-  --surface-hover: #242424;
+  --surface: #151915;
+  --surface-elevated: #1c211c;
 
-  --primary: #b5f36d;
-  --secondary: #a1a1aa;
+  --primary: #c5f36b;
+  --primary-foreground: #0b0d0c;
 
-  --border: #303030;
+  --muted: #92978f;
+  --border: rgba(242, 241, 234, 0.12);
 
-  --font-heading: Arial, sans-serif;
-  --font-body: Arial, sans-serif;
+  --font-main: Arial, Helvetica, sans-serif;
 }
-
-/* ================================
-   2. TAILWIND THEME
-================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-surface: var(--surface);
+  --color-muted: var(--muted);
 
-  --font-sans: var(--font-body);
+  --font-sans: var(--font-main);
 }
 
-/* ================================
-   3. RESET
-================================ */
+/* ========================================
+   GLOBAL STYLES
+======================================== */
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body);
-  overflow-x: hidden;
+  font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 a {
@@ -61,63 +62,86 @@ a {
   text-decoration: none;
 }
 
-button {
-  cursor: pointer;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* ================================
-   4. SELECTION
-================================ */
-
-::selection {
-  background: var(--primary);
-  color: #111111;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
 }
 
-/* ================================
-   5. SCROLLBAR
-================================ */
+/* ========================================
+   LAYOUT SYSTEM
+======================================== */
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #444444;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* ================================
-   6. SHARED UTILITIES
-================================ */
-
-.container {
-  width: min(100% - 48px, 1200px);
+.site-container {
+  width: min(100% - 64px, 1440px);
   margin-inline: auto;
-}
-
-.text-accent {
-  color: var(--primary);
 }
 
 .section-padding {
   padding-block: 120px;
 }
 
+/* ========================================
+   VISUAL EFFECTS
+======================================== */
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+
+  background-size: 70px 70px;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 241, 234, 0.7);
+}
+
+.glow-primary {
+  box-shadow: 0 0 80px rgba(197, 243, 107, 0.12);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
 @media (max-width: 768px) {
-  .container {
-    width: min(100% - 36px, 1200px);
+  .site-container {
+    width: min(100% - 40px, 1440px);
   }
 
   .section-padding {
     padding-block: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-container {
+    width: min(100% - 32px, 1440px);
+  }
+
+  .section-padding {
+    padding-block: 64px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
