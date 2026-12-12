@@ -1,26 +1,123 @@
+
 @import "tailwindcss";
 
+/* ================================
+   1. DESIGN TOKENS
+================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #111111;
+  --foreground: #f5f5f0;
+
+  --surface: #1b1b1b;
+  --surface-hover: #242424;
+
+  --primary: #b5f36d;
+  --secondary: #a1a1aa;
+
+  --border: #303030;
+
+  --font-heading: Arial, sans-serif;
+  --font-body: Arial, sans-serif;
 }
+
+/* ================================
+   2. TAILWIND THEME
+================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ================================
+   3. RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ================================
+   4. SELECTION
+================================ */
+
+::selection {
+  background: var(--primary);
+  color: #111111;
+}
+
+/* ================================
+   5. SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ================================
+   6. SHARED UTILITIES
+================================ */
+
+.container {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.text-accent {
+  color: var(--primary);
+}
+
+.section-padding {
+  padding-block: 120px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 36px, 1200px);
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
 }
