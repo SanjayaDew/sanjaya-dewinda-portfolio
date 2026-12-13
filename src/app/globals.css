@@ -78,7 +78,8 @@ a:focus-visible {
 ======================================== */
 
 .site-container {
-  width: min(100% - 64px, 1440px);
+  width: calc(100% - 200px);
+  max-width: 1720px;
   margin-inline: auto;
 }
 
@@ -111,9 +112,10 @@ a:focus-visible {
    RESPONSIVE DESIGN
 ======================================== */
 
-@media (max-width: 768px) {
+/* Tablet */
+@media (max-width: 1023px) {
   .site-container {
-    width: min(100% - 40px, 1440px);
+    width: calc(100% - 64px);
   }
 
   .section-padding {
@@ -121,16 +123,23 @@ a:focus-visible {
   }
 }
 
+/* Large mobile */
+@media (max-width: 768px) {
+  .site-container {
+    width: calc(100% - 40px);
+  }
+}
+
+/* Small mobile */
 @media (max-width: 480px) {
   .site-container {
-    width: min(100% - 32px, 1440px);
+    width: calc(100% - 32px);
   }
 
   .section-padding {
     padding-block: 64px;
   }
 }
-
 /* ========================================
    ACCESSIBILITY
 ======================================== */
